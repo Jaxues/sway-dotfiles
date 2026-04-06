@@ -122,6 +122,8 @@ alias vw="cd $XDG_DOCUMENTS_DIR/vimwiki && nvim index.md"
 alias rstudio-start="rstudio-server start"
 alias rstudio-stop="rstudio-server stop"
 alias slide="libreoffice --headless --convert-to pdf"
+alias tw='timew'
+alias xpp='xournalpp'
 
 # Bluetooth
 alias blue-on="sudo systemctl start bluetooth "

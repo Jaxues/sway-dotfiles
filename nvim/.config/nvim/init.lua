@@ -14,8 +14,9 @@ vim.o.cmdheight = 0
 vim.diagnostic.config({ virtual_text = false })
 vim.o.swapfile = false
 vim.o.wrap = false
-vim.o.undofile=true
-
+vim.o.undofile = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
 
 
 function lazy.install(path)
@@ -85,18 +86,8 @@ lazy.setup({
 	{ "neovim/nvim-lspconfig" },
 	{ "mason-org/mason-lspconfig.nvim" },
 	{ "folke/twilight.nvim" },
-	{"hrsh7th/nvim-cmp",
-	dependencies={"hrsh7th/cmp-nvim-lsp",
-    "hrsh7th/cmp-buffer",
-    "hrsh7th/cmp-path",
-		"hrsh7th/cmp-nvim-lsp"},},
-		{"L3MON4D3/LuaSnip"},
-		{"saadparwaiz1/cmp_luasnip"}
-	-- {""},
-	-- {""},
-	-- {""},
-	-- {""},
-
+	{ "L3MON4D3/LuaSnip" },
+	{ "saghen/blink.cmp" }
 })
 
 -- Setup for mason
@@ -111,9 +102,11 @@ require("mason").setup({
 })
 
 
-require("mason-lspconfig").setup({
-	ensure_installed = { 'pyright', 'lua_ls' }
-})
+
+
+-- Treesitter
+require('nvim-treesitter').install('python', 'sql', 'lua')
+
 
 
 -- Lsp settings
@@ -122,22 +115,34 @@ vim.lsp.enable('pyright')
 
 --
 --
+--
+--
+--require("blink.cmp").setup({
+--	keymap = { ['<c-j>']= {'select_next','fallback'},
+--						['<C-k>']= {'select_prev','fallback'},
+--	},
+--	appearance = { nerd_font_variant = 'mono', use_nvim_cmp_as_default = true,
+--	},
+--	completion = {
+--		documentation = { auto_show = false },
+--	},
+
+--	sources = {
+--		default = { "lsp", "path", "snippets", "buffer" },
+--		per_filetype = { md = {} }
+--	},
+--	fuzzy = { implementation = "prefer_rust_with_warning" },
+--})
+
+
+--
 local builtin = require('telescope.builtin')
 
 
---local cmp = require('cmp')
---cmp.setup({
---				mapping= cmp.mapping.insert({
---								['<C-j>']=cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Insert }),
---								['<C-k>']=cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Insert }),
---								['<C-Space>']=cmp.mapping.complete(),
---								['<C-h>']=cmp.mapping.abort(),
---								['<C-l']=cmp.mapping.confirm({select=true}),
---				})
---})
---
+
 -- Telescope bindings
 -- vim.keymap.set( mode, keymap, function to call)
+vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 -- Searches for files. Use instead of vimtree
 vim.keymap.set('n', '<leader>ff', builtin.find_files)
 -- Search previously opened files
@@ -153,7 +158,7 @@ vim.keymap.set('n', '<leader>fs', builtin.live_grep)
 vim.keymap.set('n', '<leader>lf', vim.lsp.buf.format)
 
 -- Toggle twilight
-vim.keymap.set('n','<leader>t',':Twilight<CR>')
+vim.keymap.set('n', '<leader>t', ':Twilight<CR>')
 
 -- Make normies suffer >:)
 vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')

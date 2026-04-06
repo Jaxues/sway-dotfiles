@@ -32,14 +32,14 @@ BAT_STATUS=""
 # Format battery icon, depending on the status.
 if [[ "${BATTERY_INFO[2]}" == *"Charging"* ]]; then
 				ICON=" " # Plug icon, font awesome.
-elif [[ $CHARGE -lt 25 ]]; then
+elif [[ $CHARGE -lt 26 ]]; then
 				ICON="  "
-elif [[ $CHARGE -lt 50 ]]; then
+elif [[ $CHARGE -lt 51 ]]; then
 				ICON="  "
-elif [[ $CHARGE -lt 75 ]]; then
+elif [[ $CHARGE -lt 76 ]]; then
 				ICON="  "
 else
-    ICON="  " # Car Battery icon, font awesome
+    ICON="  " 
 fi
 
 # Format charge & color depending on the status.
@@ -85,7 +85,7 @@ BLUETOOTH_STATUS="$BLUETOOTH_ICON $BLUETOOTH"
 # Final formated output.
 
 # Laptop statusline
-echo "$NET_STATUS | $VOLUME_STATUS | $BRIGHTNESS_STATUS | $BLUETOOTH_STATUS | $BAT_STATUS |$ROOT_PERCENT% of root used | $DATE"
+echo "$NET_STATUS | $VOLUME_STATUS | $BRIGHTNESS_STATUS | $BLUETOOTH_STATUS | $BAT_STATUS | $ROOT_PERCENT% of root used | $DATE"
  
 
 # Simplified status icons
