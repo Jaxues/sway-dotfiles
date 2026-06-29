@@ -18,7 +18,7 @@ else
 				CONNECTION_ICON="󰖪 "
 fi
 
-NET_STATUS="$CONNECTION_ICON  $NETWORK_NAME"
+NET_STATUS="$CONNECTION_ICON$NETWORK_NAME"
 
 
 # Getting the data and initializing an array.
@@ -31,15 +31,15 @@ BAT_STATUS=""
 
 # Format battery icon, depending on the status.
 if [[ "${BATTERY_INFO[2]}" == *"Charging"* ]]; then
-				ICON=" " # Plug icon, font awesome.
+				ICON="" # Plug icon, font awesome.
 elif [[ $CHARGE -lt 26 ]]; then
-				ICON="  "
+				ICON=" "
 elif [[ $CHARGE -lt 51 ]]; then
-				ICON="  "
+				ICON=" "
 elif [[ $CHARGE -lt 76 ]]; then
-				ICON="  "
+				ICON=" "
 else
-    ICON="  " 
+    ICON=" " 
 fi
 
 # Format charge & color depending on the status.
@@ -48,9 +48,6 @@ BAT_STATUS="$ICON $CHARGE%"
 # Root Stats
 ROOT_PERCENT=$(df --output=pcent / | tail -n 1 | tr -d ' %')
 
-
-ROOT_STATUS=$"$ROOT_PERCENT% used"
-
 # Volume Module
 VOLUME=$"$(pamixer --get-volume)"
 MUTED=$"$(pamixer --get-mute)"
@@ -58,9 +55,9 @@ VOLUME_ICON=""
 
 #Different icons based on if muted or not
 if [[ "$MUTED" == *"true"* ]]; then
-				VOLUME_ICON="  "
+				VOLUME_ICON=" "
 else
-				VOLUME_ICON="󰕾 "
+				VOLUME_ICON="󰕾"
 fi
 
 
@@ -68,7 +65,7 @@ VOLUME_STATUS="$VOLUME_ICON $VOLUME%"
 
 # Brightness Module
 BRIGHTNESS=$(brightnessctl info | awk -F'[()%]' '/Current brightness/ {print 0+$2}')
-BRIGHTNESS_ICON="󰃠 "
+BRIGHTNESS_ICON="󰃠"
 
 BRIGHTNESS_STATUS="$BRIGHTNESS_ICON $BRIGHTNESS%"
 # Bluetooth Module
@@ -85,7 +82,7 @@ BLUETOOTH_STATUS="$BLUETOOTH_ICON $BLUETOOTH"
 # Final formated output.
 
 # Laptop statusline
-echo "$NET_STATUS | $VOLUME_STATUS | $BRIGHTNESS_STATUS | $BLUETOOTH_STATUS | $BAT_STATUS | $ROOT_PERCENT% of root used | $DATE"
+echo "$NET_STATUS|$VOLUME_STATUS|$BRIGHTNESS_STATUS|$BLUETOOTH_STATUS|$BAT_STATUS|$ROOT_PERCENT% of root used | $DATE"
  
 
 # Simplified status icons

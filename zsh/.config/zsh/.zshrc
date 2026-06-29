@@ -124,6 +124,7 @@ alias rstudio-stop="rstudio-server stop"
 alias slide="libreoffice --headless --convert-to pdf"
 alias tw='timew'
 alias xpp='xournalpp'
+alias say="espeak"
 
 # Bluetooth
 alias blue-on="sudo systemctl start bluetooth "

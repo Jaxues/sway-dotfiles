@@ -1,4 +1,3 @@
-local lazy = {}
 
 local vim = vim -- Ignores local warning
 vim.opt.number = true
@@ -19,89 +18,41 @@ vim.o.ignorecase = true
 vim.o.smartcase = true
 
 
-function lazy.install(path)
-	if not vim.loop.fs_stat(path) then
-		print('Installing lazy.nvim....')
-		vim.fn.system({
-			'git',
-			'clone',
-			'--filter=blob:none',
-			'https://github.com/folke/lazy.nvim.git',
-			'--branch=stable',
-			path,
-		})
-	end
-end
+-- Packages
+--
+vim.pack.add{
+				"https://github.com/nvim-lualine/lualine.nvim",
+				"https://github.com/vimwiki/vimwiki",
+				"https://github.com/Mofiqul/dracula.nvim",
+				"https://github.com/nvim-treesitter/nvim-treesitter",
+				"https://github.com/ibhagwan/fzf-lua",
+				"https://github.com/neovim/nvim-lspconfig"
+}
 
-function lazy.setup(plugins)
-	if vim.g.plugins_ready then
-		return
-	end
 
-	lazy.install(lazy.path)
-	vim.opt.rtp:prepend(lazy.path)
+vim.g.vimwiki_list = {
+  {
+    path = vim.fn.expand("~/Documents/vimwiki"),
+    syntax = "markdown",
+    ext = ".md",
+  },
+}
 
-	require('lazy').setup(plugins, lazy.opts)
-	vim.g.plugins_ready = true
-end
 
-lazy.path = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
-lazy.opts = {}
+vim.api.nvim_create_augroup("VimwikiDracula", { clear = true })
 
--- call lazy.setup() properly here
-lazy.setup({
-	{ "nvim-lualine/lualine.nvim" },
-	{
-		"vimwiki/vimwiki",
-		init = function()
-			vim.g.vimwiki_list = {
-				{
-					path = '~$HOME/Documents/vimwiki',
-					syntax = 'markdown',
-					ext = '.md',
-				},
-			}
-		end,
-		config = function()
-			-- Dracula custom highlights for Vimwiki
-			vim.cmd [[
-      augroup VimwikiDracula
-        autocmd!
-        autocmd FileType vimwiki highlight VimwikiLink guifg=#bd93f9 gui=underline
-        autocmd FileType vimwiki highlight VimwikiHeader1 guifg=#ff79c6 gui=bold
-        autocmd FileType vimwiki highlight VimwikiHeader2 guifg=#ff79c6 gui=bold
-        autocmd FileType vimwiki highlight VimwikiHeader3 guifg=#ff79c6 gui=bold
-      augroup END
+vim.api.nvim_create_autocmd("FileType", {
+  group = "VimwikiDracula",
+  pattern = "vimwiki",
+  callback = function()
+    vim.cmd [[
+      highlight VimwikiLink guifg=#bd93f9 gui=underline
+      highlight VimwikiHeader1 guifg=#ff79c6 gui=bold
+      highlight VimwikiHeader2 guifg=#ff79c6 gui=bold
+      highlight VimwikiHeader3 guifg=#ff79c6 gui=bold
     ]]
-		end
-	},
-	{ "Mofiqul/dracula.nvim",           priority = 1000 },
-	{ "nvim-treesitter/nvim-treesitter" },
-	{
-		'nvim-telescope/telescope.nvim',
-		tag = 'v0.2.0',
-		dependencies = { 'nvim-lua/plenary.nvim' }
-	},
-	{ "mason-org/mason.nvim" },
-	{ "neovim/nvim-lspconfig" },
-	{ "mason-org/mason-lspconfig.nvim" },
-	{ "folke/twilight.nvim" },
-	{ "L3MON4D3/LuaSnip" },
-	{ "saghen/blink.cmp" }
+  end,
 })
-
--- Setup for mason
-require("mason").setup({
-	ui = {
-		icons = {
-			package_installed = "✓",
-			package_pending = "➜",
-			package_uninstalled = "✗"
-		}
-	}
-})
-
-
 
 
 -- Treesitter
@@ -113,52 +64,28 @@ require('nvim-treesitter').install('python', 'sql', 'lua')
 vim.lsp.enable('lua_ls')
 vim.lsp.enable('pyright')
 
---
---
---
---
---require("blink.cmp").setup({
---	keymap = { ['<c-j>']= {'select_next','fallback'},
---						['<C-k>']= {'select_prev','fallback'},
---	},
---	appearance = { nerd_font_variant = 'mono', use_nvim_cmp_as_default = true,
---	},
---	completion = {
---		documentation = { auto_show = false },
---	},
 
---	sources = {
---		default = { "lsp", "path", "snippets", "buffer" },
---		per_filetype = { md = {} }
---	},
---	fuzzy = { implementation = "prefer_rust_with_warning" },
---})
-
-
---
-local builtin = require('telescope.builtin')
+local builtin = require('fzf-lua').setup{}
 
 
 
--- Telescope bindings
--- vim.keymap.set( mode, keymap, function to call)
+-- fzf-lua bindings
+
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 -- Searches for files. Use instead of vimtree
-vim.keymap.set('n', '<leader>ff', builtin.find_files)
+vim.keymap.set('n', '<leader>ff', function() require('fzf-lua').files() end)
 -- Search previously opened files
-vim.keymap.set('n', '<leader>fp', builtin.oldfiles)
+vim.keymap.set('n', '<leader>fp',function() require('fzf-lua').oldfiles() end)
 -- Search files commited in git
-vim.keymap.set('n', '<leader>fg', builtin.git_files)
+vim.keymap.set('n', '<leader>fg',function() require('fzf-lua').git_files() end)
 -- Search git commits
-vim.keymap.set('n', '<leader>fc', builtin.git_commits)
+vim.keymap.set('n', '<leader>fc',function() require('fzf-lua').git_commits() end)
 -- Grep for string in all files
-vim.keymap.set('n', '<leader>fs', builtin.live_grep)
+vim.keymap.set('n', '<leader>fs',function() require('fzf-lua').live_grep() end)
 
 -- Format file with lsp
 vim.keymap.set('n', '<leader>lf', vim.lsp.buf.format)
 
--- Toggle twilight
-vim.keymap.set('n', '<leader>t', ':Twilight<CR>')
 
 -- Make normies suffer >:)
 vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
@@ -166,6 +93,5 @@ vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
 vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
 vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
 
--- these should stay AFTER lazy.setup
 require("lualine").setup()
 vim.cmd [[colorscheme dracula]]
