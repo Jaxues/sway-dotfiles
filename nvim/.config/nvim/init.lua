@@ -177,6 +177,15 @@ require("blink.cmp").setup{
 	},
 }
 
+-- via an autocmd
+vim.api.nvim_create_autocmd('BufEnter', {
+  pattern = '*.md',
+  callback = function()
+    vim.b.completion = false
+  end,
+})
+
+
 vim.lsp.config["*"] = {
 	capabilities = require("blink.cmp").get_lsp_capabilities(),
 }
@@ -189,7 +198,6 @@ vim.lsp.config("lua_ls", {
 		},
 	},
 })
-
 -- Mini.nvim
 require("mini.comment").setup()
 require("mini.trailspace").setup()
@@ -205,3 +213,4 @@ require("mini.diff").setup({
 -- Status Line
 require("lualine").setup()
 vim.cmd [[colorscheme dracula]]
+build = function() require('blink.cmp').build():pwait() end

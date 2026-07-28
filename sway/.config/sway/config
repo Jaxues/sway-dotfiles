@@ -212,21 +212,21 @@ bindsym $mod+Ctrl+k workspace prev
     # Special key to take a screenshot with grim
     bindsym Print exec grim
 		# Select from clipboard
-		bindsym F1 exec clipman pick -t wofi 
+		bindsym F1 exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+
 		# Audio settings
-		bindsym F2 exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
-		bindsym F3 exec pactl set-sink-volume \@DEFAULT_SINK@ -10%
-		bindsym F4 exec pactl set-sink-volume \@DEFAULT_SINK@ +10%
+		bindsym F2 exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
+		bindsym F3 exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
+		bindsym F4 exec clipman pick -t wofi 
 		# Delete clipboard item
-		bindsym F5 exec clipman clear -a
+		bindsym F5 exec brightnessctl set 5%-
 		# Brightness adjustment
-		bindsym F6 exec brightnessctl set 5%-
-		bindsym F7 exec brightnessctl set 5%+
+		bindsym F6 exec brightnessctl set 5%+
+		bindsym F7 exec clipman clear -a
 		# Screenshot tools
 		bindsym F8 exec grim -g "$(slurp)" $(xdg-user-dir PICTURES)/Screenshots/$(date +'%s_grim.png')
 		bindsym F9 exec grim $(xdg-user-dir PICTURES)/Screenshots/$(date +'%s_grim.png') & notify-send --wait=100 -u critical   "Screenshot at Pictures/Screenshots"
 		# Clear all clipboard hist
-		bindsym F10 exec clipman clear --all
 		# Notifaction settings
 		bindsym F11 exec nmcli radio all on & notify-send -u critical "Airplane mode off" 
 		bindsym F12 exec nmcli radio all off & notify-send -u critical "Airplane mode on"
