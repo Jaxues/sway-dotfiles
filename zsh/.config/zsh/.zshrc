@@ -112,6 +112,7 @@ alias sd="shutdown now"
 alias rb="reboot"
 alias ls="ls --color=auto"
 alias prv="cd .."
+alias hinfo='bash -c "compgen -c | fzf|xargs man"'
 
 # Program aliases
 alias nv="nvim"

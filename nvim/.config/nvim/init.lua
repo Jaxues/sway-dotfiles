@@ -50,8 +50,11 @@ vim.pack.add{
 				"https://github.com/L3MON4D3/LuaSnip",
 				'https://github.com/saghen/blink.lib',
 				{
-								src = "https://github.com/saghen/blink.cmp",
-								version = vim.version.range("1.*"),
+        src = "https://github.com/saghen/blink.cmp",
+        version = vim.version.range("1.*"),
+        build = function()
+            require("blink.cmp").build():wait()
+        end,
 				},
 }
 
@@ -151,6 +154,7 @@ vim.keymap.set('n', '<leader>lf', vim.lsp.buf.format)
 -- Complete Setup
 -- Blink CMp and Luasnip
 require("luasnip").setup {}
+require("luasnip.loaders.from_lua").load({paths="~/.config/nvim/snippets/"})
 require("blink.cmp").setup{
 	keymap = {
 		preset = "none",
@@ -171,9 +175,7 @@ require("blink.cmp").setup{
 	},
 	sources = { default = { "lsp", "path", "buffer", "snippets" } },
 	snippets = {
-		expand = function(snippet)
-			require("luasnip").lsp_expand(snippet)
-		end,
+					preset='luasnip'
 	},
 }
 
@@ -210,7 +212,7 @@ require("mini.diff").setup({
 	},
 })
 
+
 -- Status Line
 require("lualine").setup()
 vim.cmd [[colorscheme dracula]]
-build = function() require('blink.cmp').build():pwait() end

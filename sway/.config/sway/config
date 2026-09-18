@@ -217,7 +217,7 @@ bindsym $mod+Ctrl+k workspace prev
 		# Audio settings
 		bindsym F2 exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
 		bindsym F3 exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
-		bindsym F4 exec clipman pick -t wofi 
+		# bindsym F4 exec clipman pick -t wofi 
 		# Delete clipboard item
 		bindsym F5 exec brightnessctl set 5%-
 		# Brightness adjustment
@@ -230,6 +230,10 @@ bindsym $mod+Ctrl+k workspace prev
 		# Notifaction settings
 		bindsym F11 exec nmcli radio all on & notify-send -u critical "Airplane mode off" 
 		bindsym F12 exec nmcli radio all off & notify-send -u critical "Airplane mode on"
+
+		# Setting up clipboard with thinkpad
+		bindsym Prior exec clipman pick -t wofi
+		bindsym Next exec clipman clear -a
 
 # class                 border  bground text    indicator child_border
 client.focused          #ff79c6 #ff79c6 #F8F8F2 #ff79c6   #ff79c6
