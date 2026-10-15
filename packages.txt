@@ -1,21 +1,21 @@
-7zip
+7zip # Consider deleting, zip and unzip more efficient and cli based
 acpi
 alacritty
 anki
 autotiling
 base
 bat
-bluez-utils
+bluez-utils # Never use bluetooth consider deleting
 clipman
 dysk
 efibootmgr
-espeak
+espeak # Not commonly used and another dependency del
 firefox
 fzf
 gimp
 github-cli
-htop
-huiontablet
+htop # delete but small anyway
+huiontablet # Not using tablet and not updated delete
 hyfetch
 inkscape
 intel-ucode
@@ -29,7 +29,7 @@ pamixer
 pavucontrol
 ranger
 ripgrep
-rstudio-server-bin
+rstudio-server-bin # Never running r on laptop
 sc-im
 slurp
 sof-firmware
@@ -38,13 +38,13 @@ steam
 stow
 sway
 swayimg
-tealdeer
+tealdeer # Most tex probably not needed
 texlive-bibtexextra
 texlive-binextra
 texlive-fontsextra
 texlive-mathscience
 texlive-plaingeneric
-timew
+timew # Unused
 tlp
 wev
 wget
