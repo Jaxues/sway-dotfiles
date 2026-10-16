@@ -69,21 +69,20 @@ BRIGHTNESS_ICON="󰃠"
 
 BRIGHTNESS_STATUS="$BRIGHTNESS_ICON $BRIGHTNESS%"
 # Bluetooth Module
-BLUETOOTH=$(systemctl is-active "bluetooth.service") # Bluetoothctl get status or something
-BLUETOOTH_ICON=""
-# If statement based on status
-if [[ "$BLUETOOTH" == "active" ]]; then
-				BLUETOOTH_ICON="󰂯"
-else
-				BLUETOOTH_ICON="󰂲"
-fi
+# BLUETOOTH=$(systemctl is-active "bluetooth.service") # Bluetoothctl get status or something
+# BLUETOOTH_ICON=""
+# # If statement based on status
+# if [[ "$BLUETOOTH" == "active" ]]; then
+# 				BLUETOOTH_ICON="󰂯"
+# else
+# 				BLUETOOTH_ICON="󰂲"
+# fi
 
-BLUETOOTH_STATUS="$BLUETOOTH_ICON $BLUETOOTH"
+# BLUETOOTH_STATUS="$BLUETOOTH_ICON $BLUETOOTH"
 # Final formated output.
 
 # Laptop statusline
-echo "$NET_STATUS|$VOLUME_STATUS|$BRIGHTNESS_STATUS|$BLUETOOTH_STATUS|$BAT_STATUS|$ROOT_PERCENT% of root used | $DATE"
- 
+echo "$NET_STATUS|$VOLUME_STATUS|$BRIGHTNESS_STATUS|$BAT_STATUS|$ROOT_PERCENT% of root used|$DATE"
 
 # Simplified status icons
 #echo "$NET_STATUS | $ROOT_PERCENT% of root used | $DATE"
