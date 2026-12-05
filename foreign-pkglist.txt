@@ -1,4 +1,4 @@
 clipman 1.6.5-1
+polyversal-patcher 2.3.2-2
 sc-im 0.8.5-1
-yay 13.0.1-1
-yay-debug 13.0.1-1
+yay 13.1.0-1
